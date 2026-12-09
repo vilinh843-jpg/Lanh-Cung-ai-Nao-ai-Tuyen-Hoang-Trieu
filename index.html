@@ -8,7 +8,952 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <style>
+/* Lãnh Cung Đại Náo — Editorial Imperial Parchment Design System */
+:root {
+  --bg: #FFFBEB;
+  --bg-soft: #FEF3C7;
+  --surface: #FFFFFF;
+  --surface-muted: #F5F5F4;
+  --ink: #1C1917;
+  --ink-muted: #44403C;
+  --ink-subtle: #57534E;
+  --crimson: #991B1B;
+  --crimson-dark: #7F1D1D;
+  --crimson-soft: #FEF2F2;
+  --gold: #B45309;
+  --gold-bright: #D97706;
+  --gold-soft: #FEF3C7;
+  --jade: #0F766E;
+  --jade-soft: #F0FDFA;
+  --border: #E7E5E4;
+  --border-strong: #D6D3D1;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 2px 8px rgba(28, 25, 23, 0.06);
+  --shadow-md: 0 8px 24px rgba(28, 25, 23, 0.09);
+  --font-serif: 'Playfair Display', 'Cambria', 'Times New Roman', serif;
+  --font-sans: 'Be Vietnam Pro', 'Segoe UI', 'Roboto', 'Noto Sans', sans-serif;
+  --max-w: 1120px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(180, 83, 9, 0.07), transparent 40%),
+    radial-gradient(circle at 88% 8%, rgba(153, 27, 27, 0.06), transparent 36%);
+  color: var(--ink);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--crimson);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold-bright);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header & Navigation */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 251, 235, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.2px;
+}
+
+.brand:hover {
+  text-decoration: none;
+}
+
+.brand-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--crimson);
+  color: #FFFFFF;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-links a:hover {
+  background: var(--gold-soft);
+  color: var(--crimson);
+  text-decoration: none;
+}
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* Hero Section */
+.hero {
+  padding: 64px 0 52px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--crimson-soft);
+  color: var(--crimson);
+  border: 1px solid #FECACA;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+  line-height: 1.16;
+  margin: 0 0 18px;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.hero h1 span {
+  color: var(--crimson);
+}
+
+.hero-lead {
+  font-size: 1.05rem;
+  color: var(--ink-muted);
+  margin: 0 0 26px;
+  max-width: 58ch;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--crimson);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(153, 27, 27, 0.22);
+}
+
+.btn-primary:hover {
+  background: var(--crimson-dark);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: #FFFFFF;
+}
+
+.btn-gold:hover {
+  background: #92400E;
+}
+
+.hero-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--crimson);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+}
+
+.hero-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0 0 14px;
+  color: var(--ink);
+}
+
+.quick-facts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.quick-facts li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 0.93rem;
+  color: var(--ink-muted);
+}
+
+.quick-facts svg {
+  color: var(--gold);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* Sections */
+.section {
+  padding: 56px 0;
+  border-top: 1px solid var(--border);
+}
+
+.section-head {
+  margin-bottom: 28px;
+}
+
+.section-kicker {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 6px;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.22;
+  margin: 0 0 10px;
+  color: var(--ink);
+}
+
+.section-desc {
+  margin: 0;
+  color: var(--ink-muted);
+  max-width: 66ch;
+}
+
+/* Grids & Cards */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+
+.card p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+}
+
+/* Rank Ladder */
+.rank-ladder {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.rank-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+}
+
+.rank-item.rank-top {
+  border-left-color: var(--crimson);
+}
+
+.rank-item.rank-cold {
+  border-left-color: var(--jade);
+  background: var(--jade-soft);
+}
+
+.rank-tier {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--ink-subtle);
+}
+
+.rank-name {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin: 2px 0 4px;
+}
+
+.rank-note {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+/* Emperor Spotlight */
+.emperor-card {
+  background: linear-gradient(135deg, #1C1917 0%, #292524 100%);
+  color: #FAFAF9;
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  margin-bottom: 28px;
+  border: 1px solid #44403C;
+  box-shadow: var(--shadow-md);
+}
+
+.emperor-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.emperor-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(217, 119, 6, 0.2);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #FDE68A;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.emperor-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  margin: 6px 0 4px;
+  color: #FFFBEB;
+}
+
+.emperor-sub {
+  color: #D6D3D1;
+  font-size: 0.94rem;
+  margin: 0;
+}
+
+.emperor-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 20px;
+  margin-top: 16px;
+}
+
+.emperor-quote {
+  margin: 0;
+  padding: 14px 16px;
+  border-left: 3px solid #F59E0B;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-style: italic;
+  color: #FEF3C7;
+  font-size: 0.94rem;
+}
+
+/* Filter Tabs */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.filter-btn {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--crimson);
+  color: var(--crimson);
+}
+
+.filter-btn[aria-pressed="true"] {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #FFFFFF;
+}
+
+/* NPC Cards */
+.npc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.npc-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.npc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.npc-name {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.npc-role {
+  font-size: 0.85rem;
+  color: var(--ink-subtle);
+  margin: 2px 0 0;
+}
+
+.faction-pill {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.pill-ngoai-thich {
+  background: #FEF2F2;
+  color: #991B1B;
+  border: 1px solid #FECACA;
+}
+
+.pill-hoang-hau {
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #FDE68A;
+}
+
+.pill-tra-xanh {
+  background: #F5F3FF;
+  color: #5B21B6;
+  border: 1px solid #DDD6FE;
+}
+
+.pill-lanh-cung {
+  background: #F0FDFA;
+  color: #0F766E;
+  border: 1px solid #99F6E4;
+}
+
+.npc-desc {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.npc-trait {
+  font-size: 0.85rem;
+  color: var(--ink-subtle);
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+
+/* Meters & Commands */
+.meter-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.meter-step {
+  font-size: 0.84rem;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.cmd-table-wrap {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  margin-top: 20px;
+}
+
+.cmd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+.cmd-table th, .cmd-table td {
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cmd-table th {
+  background: var(--surface-muted);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.cmd-table tr:last-child td {
+  border-bottom: none;
+}
+
+.cmd-code {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--crimson-soft);
+  color: var(--crimson);
+  font-family: Consolas, monospace;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+/* Interactive AI Studio HTML Preview */
+.preview-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tab-btn {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab-btn[aria-selected="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #FFFBEB;
+}
+
+.preview-stage {
+  background: #F5F5F4;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 24px 16px;
+}
+
+.preview-caption {
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--ink-subtle);
+  margin-top: 12px;
+}
+
+/* AI Studio Toast Styles inside Preview (matching ai-studio-all-in-one.md) */
+.lc-toast {
+  max-width: 580px;
+  margin: 0 auto;
+  background: #FFFBEB;
+  border: 1px solid #E7E5E4;
+  border-left: 4px solid #991B1B;
+  border-radius: 8px;
+  padding: 16px 20px;
+  font-family: 'Segoe UI', 'Roboto', 'Noto Sans', sans-serif;
+  color: #1C1917;
+  box-shadow: 0 3px 12px rgba(28, 25, 23, 0.08);
+}
+
+.lc-toast.toast-gold {
+  border-left-color: #B45309;
+}
+
+.lc-toast.toast-jade {
+  border-left-color: #0F766E;
+}
+
+.lc-toast-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.lc-toast-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: #991B1B;
+}
+
+.lc-toast.toast-gold .lc-toast-tag { color: #B45309; }
+.lc-toast.toast-jade .lc-toast-tag { color: #0F766E; }
+
+.lc-toast-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #FDE68A;
+}
+
+.lc-toast-title {
+  font-family: 'Cambria', 'Times New Roman', serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: #1C1917;
+  margin: 0 0 6px;
+}
+
+.lc-toast-body {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #44403C;
+  margin: 0;
+}
+
+.lc-toast-foot {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px dashed #D6D3D1;
+  font-size: 12px;
+  color: #57534E;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Profile Builder & Prompt Copy */
+.builder-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.form-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.field label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+
+.field input, .field select, .field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.93rem;
+}
+
+.field textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+
+.prompt-box {
+  background: #1C1917;
+  color: #F5F5F4;
+  border-radius: var(--radius-md);
+  padding: 18px;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 360px;
+  overflow-y: auto;
+  margin: 0 0 14px;
+}
+
+.chuyensinh-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+/* Toast Notification for Copy Action */
+.copy-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 100;
+  background: #1C1917;
+  color: #FFFBEB;
+  border: 1px solid var(--gold-bright);
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.copy-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 0 44px;
+  color: var(--ink-subtle);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .hero-grid,
+  .emperor-grid,
+  .builder-grid,
+  .chuyensinh-grid,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .rank-ladder {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 20px 18px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .grid-2,
+  .npc-grid,
+  .rank-ladder {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 40px 0 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -382,6 +1327,345 @@
   </footer>
 
   <div class="copy-toast" id="copyToast" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
+  <script>
+/* Lãnh Cung Đại Náo — Interactive Reader Scripts (file:// safe, zero external deps) */
+(function () {
+  "use strict";
+
+  const NPCS = [
+    {
+      name: "Thẩm Nhược Lan (Thẩm Quý Phi)",
+      role: "23 tuổi · Trường Xuân Cung",
+      faction: "ngoai-thich",
+      factionLabel: "Ngoại Thích",
+      pillClass: "pill-ngoai-thich",
+      desc: "Con gái Trấn Quốc Đại Tướng Quân, nhan sắc rực rỡ, nắm nửa quyền quản hậu cung. Kiêu kỳ và thích ra oai nhưng cực dễ 'đứng hình' trước mấy phản ứng hiện đại lệch pha của bạn.",
+      trait: "Điểm nhận diện: Hay hừ lạnh, gõ móng tay sơn đỏ lên thành ghế."
+    },
+    {
+      name: "Lý Thanh Loan (Lý Tiệp Dư)",
+      role: "21 tuổi · Tay sai Trường Xuân Cung",
+      faction: "ngoai-thich",
+      factionLabel: "Ngoại Thích",
+      pillClass: "pill-ngoai-thich",
+      desc: "Khôn lỏi nhưng tầm nhìn ngắn, chuyên chạy việc lấy lòng Quý Phi bằng các chiêu cung đấu cổ điển như trượt chân đổ trà hay vu oan — và hay tự vấp bẫy ngược.",
+      trait: "Điểm nhận diện: Luôn đi sau Quý Phi nửa bước để châm chọc."
+    },
+    {
+      name: "Tạ Vãn Nghi (Hoàng Hậu)",
+      role: "25 tuổi · Phượng Nghi Cung",
+      faction: "hoang-hau",
+      factionLabel: "Hoàng Hậu & Thanh Lưu",
+      pillClass: "pill-hoang-hau",
+      desc: "Xuất thân danh môn thư hương, bề ngoài mẫu nghi thiên hạ đoan trang chuẩn mực. Bên trong chỉ muốn sống nhàn và ngầm cực khoái xem bạn chọc điên cả Quý Phi lẫn Hoàng Đế.",
+      trait: "Điểm nhận diện: Nâng chén trà sen che nụ cười sâu xa."
+    },
+    {
+      name: "Ôn Tĩnh Thư (Ôn Đức Phi)",
+      role: "24 tuổi · Thanh Hòa Cung",
+      faction: "hoang-hau",
+      factionLabel: "Hoàng Hậu & Thanh Lưu",
+      pillClass: "pill-hoang-hau",
+      desc: "Trầm tĩnh, sắc sảo, chuyên quản sổ sách chi tiêu lục cung. Không ưa kẻ rỗi hơi nhưng cực trọng người thực dụng — đối tác làm ăn ngầm đầy tiềm năng nếu bạn có sáng kiến sinh lời.",
+      trait: "Điểm nhận diện: Lúc nào cũng có bàn tính và sổ thu chi bên tay."
+    },
+    {
+      name: "Bạch Tuyết Dao (Bạch Chiêu Dung)",
+      role: "20 tuổi · Lan Hương Điện",
+      faction: "tra-xanh",
+      factionLabel: "Trà Xanh & Sủng Phi",
+      pillClass: "pill-tra-xanh",
+      desc: "'Đóa sen trắng' số 1 Tử Thần Cung. Chuyên chiêu rơi lệ đúng góc nắng và ngất xỉu đúng lúc xe rồng đi ngang — khắc tinh hài hước của bạn khi bạn phá nát kịch bản của cô ta.",
+      trait: "Câu cửa miệng: 'Tỷ tỷ đừng giận, đều là lỗi của muội thân thể yếu đuối...'"
+    },
+    {
+      name: "Liễu Yên Nhi (Liễu Mỹ Nhân)",
+      role: "22 tuổi · Tụ Anh Hiên",
+      faction: "tra-xanh",
+      factionLabel: "Trà Xanh & Sủng Phi",
+      pillClass: "pill-tra-xanh",
+      desc: "Xuất thân ca cơ, tai thính nhất hoàng cung. Là 'tòa soạn báo lá cải' sống — chuyện bạn nướng khoai ở Lãnh Cung qua miệng cô ta một canh giờ sau sẽ thành truyền thuyết chấn động lục cung.",
+      trait: "Điểm nhận diện: Ôm đàn tỳ bà ngồi hóng gió ở Ngự Hoa Viên."
+    },
+    {
+      name: "Tô Tiểu Mãn (Tô Tài Nhân)",
+      role: "19 tuổi · Hàng xóm Tĩnh Tâm Uyển",
+      faction: "lanh-cung",
+      factionLabel: "Lãnh Cung & Nội Đình",
+      pillClass: "pill-lanh-cung",
+      desc: "Bị đày vào Lãnh Cung vì lỡ ngủ gật trong tiệc thọ Thái Hậu. Ham ăn, mỏ hỗn nhưng nhát gan — đồng phạm hoàn hảo nhất cho mọi phi vụ ẩm thực và bài bạc chui.",
+      trait: "Điểm nhận diện: Hễ ngửi thấy mùi đồ ăn là thò đầu qua cửa sổ ngay."
+    },
+    {
+      name: "A Đào",
+      role: "17 tuổi · Cung nữ Tĩnh Tâm Uyển",
+      faction: "lanh-cung",
+      factionLabel: "Lãnh Cung & Nội Đình",
+      pillClass: "pill-lanh-cung",
+      desc: "Cung nữ trung thành duy nhất còn ở lại Lãnh Cung cùng bạn. Thật thà, tay chân khéo léo nhưng tim yếu — ngày nào cũng sợ chủ tử bị chém đầu vì mấy trò quái chiêu.",
+      trait: "Điểm nhận diện: Ôm ngực thở dài nhưng vẫn lặng lẽ đi kiếm gia vị giúp bạn."
+    },
+    {
+      name: "Tiểu Quý Tử (Lý Phú Quý)",
+      role: "32 tuổi · Tổng quản Dưỡng Tâm Điện",
+      faction: "lanh-cung",
+      factionLabel: "Lãnh Cung & Nội Đình",
+      pillClass: "pill-lanh-cung",
+      desc: "Thái giám thân cận nhất của Tiêu Cẩn Uyên, giỏi đọc vị sếp tới từng cái nhíu mày. Người đầu tiên nhận ra Hoàng Đế đang kiếm cớ đi ngang Lãnh Cung để hóng drama.",
+      trait: "Điểm nhận diện: Cầm phất trần đứng nghiêm nhưng ánh mắt đầy sự tấu hài."
+    },
+    {
+      name: "Chu Thái Hậu",
+      role: "48 tuổi · Từ Ninh Cung",
+      faction: "lanh-cung",
+      factionLabel: "Lãnh Cung & Nội Đình",
+      pillClass: "pill-lanh-cung",
+      desc: "Quyền lực tối cao hậu cung. Bề ngoài ăn chay niệm Phật, thực chất rất chán cung đình nhàm chán và cực khoái xem náo nhiệt — sẵn sàng chống lưng nếu bạn trị được tính lì của con trai bà.",
+      trait: "Điểm nhận diện: Lần tràng hạt trầm hương và mỉm cười đầy ẩn ý."
+    }
+  ];
+
+  const PREVIEWS = {
+    "xuyen-khong": `
+      <div class="lc-toast toast-jade">
+        <div class="lc-toast-top">
+          <span class="lc-toast-tag">THÔNG BÁO HỆ THỐNG · KÍCH HOẠT XUYÊN KHÔNG</span>
+          <span class="lc-toast-pill">Chú ý của Vua: Nấc 1/5</span>
+        </div>
+        <div class="lc-toast-title">Chào Mừng Tới Tĩnh Tâm Uyển — Thiên Đường Bị Lãng Quên</div>
+        <p class="lc-toast-body">Bạn vừa xuyên vào thân xác phi tần thất sủng bị Tuyên Cảnh Đế quên sạch tên họ. Nội Vụ Phủ vừa cắt phần than sưởi tháng này và bưng tới một bát cháo nguội ngắt. Khởi nghiệp Lãnh Cung hay ra ngoài phá đảo hậu cung — toàn bộ do bạn quyết định!</p>
+        <div class="lc-toast-foot"><span>Độ Náo Loạn: Nấc 1/4 · Lãnh Cung Tĩnh Lặng</span><span>Gõ /map để xem đường tắt Lãnh Cung</span></div>
+      </div>`,
+    "lanh-de": `
+      <div class="lc-toast">
+        <div class="lc-toast-top">
+          <span class="lc-toast-tag">THÔNG BÁO HỆ THỐNG · CẢNH BÁO LÃNH ĐẾ</span>
+          <span class="lc-toast-pill">Chú ý của Vua: Nấc 3/5</span>
+        </div>
+        <div class="lc-toast-title">Dưỡng Tâm Điện Vừa Gãy Một Cây Bút Chu Sa</div>
+        <p class="lc-toast-body">Nghe Tiểu Quý Tử báo cáo rằng bạn không những không khóc lóc vì bị cắt than sưởi mà còn tự chế bếp đất nung nướng thịt thơm lừng bay thẳng sang Ngự Hoa Viên, Tiêu Cẩn Uyên im lặng đúng ba nhịp thở rồi lạnh giọng: "Chuẩn bị kiệu. Trẫm đi kiểm tra phòng cháy."</p>
+        <div class="lc-toast-foot"><span>Độ Náo Loạn: Nấc 2/4 · Đồn Ầm Lục Cung</span><span>Gõ /harem để xem tâm trạng Hoàng Đế</span></div>
+      </div>`,
+    "nao-loan": `
+      <div class="lc-toast toast-gold">
+        <div class="lc-toast-top">
+          <span class="lc-toast-tag">THÔNG BÁO HỆ THỐNG · NÁO LOẠN HẬU CUNG</span>
+          <span class="lc-toast-pill">Độ Náo Loạn: Nấc 3/4</span>
+        </div>
+        <div class="lc-toast-title">Bạch Chiêu Dung Ngất Hụt · Thái Hậu Cười Suýt Sặc Trà</div>
+        <p class="lc-toast-body">Pha phản đòn đậm chất thế kỷ 21 của bạn tại Ngự Hoa Viên đã khiến màn ngất xỉu kinh điển của Bạch Chiêu Dung đổ bể ngay trước mặt Hoàng Hậu. Tin đồn qua miệng Liễu Mỹ Nhân hiện đã lan tới Từ Ninh Cung theo phiên bản tăng gấp ba độ kịch tính.</p>
+        <div class="lc-toast-foot"><span>Chú ý của Vua: Nấc 3/5 · Tức Nghẹn Họng</span><span>Gõ /rumor để đọc Nhật Báo Lục Cung</span></div>
+      </div>`,
+    "sung-ai": `
+      <div class="lc-toast">
+        <div class="lc-toast-top">
+          <span class="lc-toast-tag">THÔNG BÁO HỆ THỐNG · BƯỚC NGOẶT SỦNG ÁI</span>
+          <span class="lc-toast-pill">Chú ý của Vua: Nấc 4/5</span>
+        </div>
+        <div class="lc-toast-title">Lãnh Đế "Tiện Đường Đi Ngang" Lần Thứ Bảy Trong Tuần</div>
+        <p class="lc-toast-body">Ngoài miệng vẫn giữ vẻ mặt lạnh tanh bảo chỉ tới răn đe chuyện làm loạn quy củ, nhưng Tiêu Cẩn Uyên lại vừa âm thầm sai Nội Vụ Phủ chở ba xe than thượng hạng và trà ngon tới thẳng Tĩnh Tâm Uyển. Tiểu Quý Tử đứng ngoài cửa chỉ biết che miệng cười thầm.</p>
+        <div class="lc-toast-foot"><span>Độ Náo Loạn: Nấc 3/4 · Thái Hậu Cười Ngất</span><span>Gõ /edict để xem chỉ dụ mới</span></div>
+      </div>`
+  };
+
+  const CHUYEN_SINH_1 = `(OOC: LỆNH CHUYỂN SINH PHÒNG CHAT — TỔNG KẾT TOÀN BỘ HỒ SƠ LÃNH CUNG ĐẠI NÁO)
+
+Hãy DỪNG CÂU CHUYỆN NGAY TẠI ĐÂY.
+- KHÔNG đẩy cốt truyện thêm, KHÔNG viết tiếp cảnh hay lời thoại mới.
+- KHÔNG dùng bất kỳ thẻ XML hay HTML nào trong bản tổng kết này (chỉ dùng văn bản thuần có đề mục và gạch đầu dòng rõ ràng để tôi dễ đọc và sửa tay nếu cần).
+- TUYỆT ĐỐI KHÔNG tóm tắt qua loa và KHÔNG bịa chi tiết chưa từng xảy ra. Chỗ nào không nhớ chắc chắn, ghi thẳng: [Chưa rõ - cần người chơi bổ sung].
+
+Hãy xuất bản HỒ SƠ DI TRÚ đầy đủ, sắc nét theo đúng 10 MỤC:
+I. MỐC THỜI GIAN & VỊ TRÍ HIỆN TẠI
+II. HỒ SƠ PHI TẦN XUYÊN KHÔNG & TÀI SẢN LÃNH CUNG
+III. HAI THANH TIẾN TRÌNH TỰ SỰ (Độ Chú Ý Của Hoàng Đế 1-5 & Độ Náo Loạn Hậu Cung 1-4)
+IV. TRẠNG THÁI TÂM LÝ HOÀNG ĐẾ TIÊU CẨN UYÊN (ĐÃ BIẾT vs TUYỆT ĐỐI CHƯA BIẾT)
+V. HỒ SƠ 4 PHE HẬU CUNG & BẢO TOÀN TƯỜNG LỬA NHẬN THỨC (cả 10 NPC)
+VI. BIÊN NIÊN SỬ CÁC PHA NÁO LOẠN HẬU CUNG (THEO CHẶNG)
+VII. NHẬT BÁO TIN ĐỒN LỤC CUNG (TAM SAO THẤT BẢN)
+VIII. THÁNH CHỈ, GIAO KÈO & ÂM MƯU ĐANG TREO
+IX. KHUNG HÌNH ĐÓNG BĂNG CỦA CẢNH HIỆN TẠI (trích 2-4 câu cuối vừa diễn ra)
+X. GHI CHÚ VĂN PHONG & THỎA THUẬN OOC (/tone, /length, /nsfw)`;
+
+  const CHUYEN_SINH_2 = `(OOC: NẠP HỒ SƠ CHUYỂN SINH — TIẾP TỤC PHIÊN CHƠI LÃNH CUNG ĐẠI NÁO TỪ PHÒNG CHAT CŨ)
+
+Dưới đây là toàn bộ HỒ SƠ DI TRÚ 10 mục từ phòng chat trước. Hãy thực hiện đúng 5 yêu cầu:
+1. Ghi nhận toàn bộ thông tin bên dưới là CHÂN LÝ TUYỆT ĐỐI (canon) — cấm tự sửa, cấm xóa sự kiện cũ và cấm nhảy cóc nấc tâm lý của Hoàng Đế.
+2. Tuân thủ tuyệt đối Tường Lửa Nhận Thức (<knowledge_control>) theo Mục IV & V: NPC chỉ biết phần ĐÃ BIẾT, tuyệt đối không biết phần CHƯA BIẾT (đặc biệt không ai tự biết chuyện xuyên không).
+3. Giữ nguyên tính cách, khẩu khí hài hước duyên dáng và mọi quy tắc nhập vai (thuần roleplay không RPG, cấm cướp thoại, cấm hỏi chọn A/B cuối lượt).
+4. Khôi phục chính xác 100% vị phận, 2 thanh tiến trình, quan hệ 4 phe và tin đồn vào khối <story_state> cuối lượt.
+5. Tóm tắt nối nhịp thật gọn trong 2–3 câu ngay tại KHUNG HÌNH ĐÓNG BĂNG (Mục IX), rồi tiếp tục câu chuyện tự nhiên ngay từ khoảnh khắc đó.
+
+--- BẮT ĐẦU HỒ SƠ DI TRÚ LÃNH CUNG ĐẠI NÁO ---
+
+[Dán toàn bộ Hồ Sơ 10 mục từ phòng chat cũ vào đây]
+
+--- KẾT THÚC HỒ SƠ DI TRÚ LÃNH CUNG ĐẠI NÁO ---`;
+
+  // Mobile Nav Toggle
+  const navToggle = document.getElementById("navToggle");
+  const navLinks = document.getElementById("navLinks");
+  if (navToggle && navLinks) {
+    navToggle.addEventListener("click", function () {
+      const isOpen = navLinks.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    navLinks.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navLinks.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  // Render NPC Grid
+  const npcGrid = document.getElementById("npcGrid");
+  function renderNpcs(faction) {
+    if (!npcGrid) return;
+    const filtered = faction === "all" ? NPCS : NPCS.filter(function (n) { return n.faction === faction; });
+    npcGrid.innerHTML = filtered.map(function (npc) {
+      return `
+        <article class="npc-card">
+          <div class="npc-head">
+            <div>
+              <h3 class="npc-name">${npc.name}</h3>
+              <p class="npc-role">${npc.role}</p>
+            </div>
+            <span class="faction-pill ${npc.pillClass}">${npc.factionLabel}</span>
+          </div>
+          <p class="npc-desc">${npc.desc}</p>
+          <div class="npc-trait">${npc.trait}</div>
+        </article>`;
+    }).join("");
+  }
+
+  document.querySelectorAll(".filter-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".filter-btn").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+      btn.setAttribute("aria-pressed", "true");
+      renderNpcs(btn.getAttribute("data-faction"));
+    });
+  });
+  renderNpcs("all");
+
+  // Preview Tabs
+  const previewContainer = document.getElementById("previewContainer");
+  function renderPreview(key) {
+    if (!previewContainer) return;
+    previewContainer.innerHTML = PREVIEWS[key] || PREVIEWS["xuyen-khong"];
+  }
+
+  document.querySelectorAll(".tab-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".tab-btn").forEach(function (b) { b.setAttribute("aria-selected", "false"); });
+      btn.setAttribute("aria-selected", "true");
+      renderPreview(btn.getAttribute("data-preview"));
+    });
+  });
+  renderPreview("xuyen-khong");
+
+  // Profile Builder
+  const fName = document.getElementById("fName");
+  const fRank = document.getElementById("fRank");
+  const fOrigin = document.getElementById("fOrigin");
+  const fJob = document.getElementById("fJob");
+  const fSkills = document.getElementById("fSkills");
+  const fStyle = document.getElementById("fStyle");
+  const fSecret = document.getElementById("fSecret");
+  const profileOutput = document.getElementById("profileOutput");
+
+  function updateProfilePrompt() {
+    if (!profileOutput) return;
+    const text = `[HỒ SƠ PHI TẦN XUYÊN KHÔNG — BẮT ĐẦU GAME]
+- Tên nhân vật: ${fName.value.trim() || "Lâm Chiêu Nhi"}
+- Cấp bậc thất sủng: ${fRank.value}
+- Tuổi & Gia thế nguyên chủ: ${fOrigin.value.trim() || "19 tuổi · Thứ nữ quan Ngự Sử bị giáng chức"}
+- Nghề nghiệp kiếp trước (Thế kỷ 21): ${fJob.value.trim() || "Nhân viên văn phòng"}
+- Tài lẻ hiện đại mang theo: ${fSkills.value.trim() || "Nấu ăn, bóc phốt, tổ chức trò chơi"}
+- Tính cách & Phong cách quậy phá sở trường: ${fStyle.value.trim() || "Lầy lội, yêu tự do, ghét chịu thiệt"}
+- Mục tiêu thầm kín (NPC sẽ không tự biết): ${fSecret.value.trim() || "Sống sung sướng trong Lãnh Cung"}`;
+    profileOutput.textContent = text;
+  }
+
+  [fName, fRank, fOrigin, fJob, fSkills, fStyle, fSecret].forEach(function (el) {
+    if (el) el.addEventListener("input", updateProfilePrompt);
+    if (el) el.addEventListener("change", updateProfilePrompt);
+  });
+  updateProfilePrompt();
+
+  const resetProfileBtn = document.getElementById("resetProfileBtn");
+  if (resetProfileBtn) {
+    resetProfileBtn.addEventListener("click", function () {
+      document.getElementById("profileForm").reset();
+      updateProfilePrompt();
+      showToast("Đã đặt lại mẫu hồ sơ mặc định.");
+    });
+  }
+
+  // Copy with file:// safe fallback
+  const copyToast = document.getElementById("copyToast");
+  let toastTimer = null;
+  function showToast(msg) {
+    if (!copyToast) return;
+    copyToast.textContent = msg;
+    copyToast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      copyToast.classList.remove("show");
+    }, 2400);
+  }
+
+  function copyText(text, successMsg) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast(successMsg);
+      }).catch(function () {
+        fallbackCopy(text, successMsg);
+      });
+    } else {
+      fallbackCopy(text, successMsg);
+    }
+  }
+
+  function fallbackCopy(text, successMsg) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast(successMsg);
+    } catch (e) {
+      showToast("Không thể tự copy — hãy bôi đen và nhấn Ctrl+C.");
+    }
+    document.body.removeChild(ta);
+  }
+
+  const copyProfileBtn = document.getElementById("copyProfileBtn");
+  if (copyProfileBtn) {
+    copyProfileBtn.addEventListener("click", function () {
+      copyText(profileOutput.textContent, "Đã copy Hồ Sơ Phi Tần — dán ngay vào Google AI Studio!");
+    });
+  }
+
+  const copyCs1Btn = document.getElementById("copyCs1Btn");
+  if (copyCs1Btn) {
+    copyCs1Btn.addEventListener("click", function () {
+      copyText(CHUYEN_SINH_1, "Đã copy Prompt Chuyển Sinh Phần 1!");
+    });
+  }
+
+  const copyCs2Btn = document.getElementById("copyCs2Btn");
+  if (copyCs2Btn) {
+    copyCs2Btn.addEventListener("click", function () {
+      copyText(CHUYEN_SINH_2, "Đã copy Prompt Chuyển Sinh Phần 2!");
+    });
+  }
+})();
+
+  </script>
 </body>
 </html>
