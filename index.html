@@ -1272,8 +1272,12 @@
                 <td>Đổi độ dài lượt truyện hoặc tua nhanh tới khung giờ/địa điểm mong muốn.</td>
               </tr>
               <tr>
-                <td><span class="cmd-code">/nsfw trung | nhẹ | nặng | off</span></td>
-                <td>Chỉnh mức cảnh thân mật (mặc định <strong>BẬT mức Trung — R18 cổ phong</strong>, gõ <code>/nsfw off</code> để tắt bất cứ lúc nào).</td>
+                <td><span class="cmd-code">/nsfw</span> · <span class="cmd-code">/nsfw trung | nhẹ | nặng | on | off</span></td>
+                <td>Xem/chỉnh mức cảnh thân mật (mặc định <strong>BẬT mức Trung — R18 cổ phong</strong>, gõ <code>/nsfw off</code> để tắt bất cứ lúc nào).</td>
+              </tr>
+              <tr>
+                <td><span class="cmd-code">(OOC: ...)</span></td>
+                <td>Nhắn riêng cho Người Dẫn Truyện ngoài mạch truyện (nhân vật trong cung không tự biết).</td>
               </tr>
             </tbody>
           </table>
@@ -1335,8 +1339,6 @@
               <select id="fRank">
                 <option value="Thất phẩm Tài Nhân">Thất phẩm Tài Nhân (Mặc định)</option>
                 <option value="Bát phẩm Đáp Ứng">Bát phẩm Đáp Ứng (Đáy xã hội Lãnh Cung)</option>
-                <option value="Ngũ phẩm Mỹ Nhân (bị giáng vào Lãnh Cung)">Ngũ phẩm Mỹ Nhân (Bị giáng vào Lãnh Cung)
-                </option>
               </select>
             </div>
             <div class="field">
@@ -1495,7 +1497,7 @@
           faction: "lanh-cung",
           factionLabel: "Lãnh Cung & Nội Đình",
           pillClass: "pill-lanh-cung",
-          desc: "Bị đày vào Lãnh Cung vì lỡ ngủ gật trong tiệc thọ Thái Hậu rồi đánh rơi bánh bao trúng giày Ngự Sử. Ham ăn, mỏ hỗn nhưng nhát gan — đồng phạm hoàn hảo nhất cho mọi phi vụ ẩm thực và bài bạc chui.",
+          desc: "Bị đày vào Lãnh Cung vì lỡ ngủ gật trong nội yến mừng thọ Thái Hậu rồi đánh rơi bánh bao lăn thẳng vào ống tay áo nữ quan Chưởng Nghi. Ham ăn, mỏ hỗn nhưng nhát gan — đồng phạm hoàn hảo nhất cho mọi phi vụ ẩm thực và bài bạc chui.",
           trait: "Tạo hình & thói quen: Tóc búi hai bên cài trâm gỗ, hễ ngửi thấy mùi đồ ăn là thò đầu qua cửa sổ ngay."
         },
         {
@@ -1577,17 +1579,79 @@ Hãy DỪNG CÂU CHUYỆN NGAY TẠI ĐÂY.
 - KHÔNG dùng bất kỳ thẻ XML hay HTML nào trong bản tổng kết này (chỉ dùng văn bản thuần có đề mục và gạch đầu dòng rõ ràng để tôi dễ đọc và sửa tay nếu cần).
 - TUYỆT ĐỐI KHÔNG tóm tắt qua loa và KHÔNG bịa chi tiết chưa từng xảy ra. Chỗ nào không nhớ chắc chắn, ghi thẳng: [Chưa rõ - cần người chơi bổ sung].
 
-Hãy xuất bản HỒ SƠ DI TRÚ đầy đủ, sắc nét theo đúng 10 MỤC:
+Hãy xuất bản HỒ SƠ DI TRÚ đầy đủ, sắc nét theo đúng 10 MỤC sau:
+
+====================================================================
 I. MỐC THỜI GIAN & VỊ TRÍ HIỆN TẠI
+====================================================================
+- Số lượt hiện tại (Turn):
+- Niên hiệu (vd: Tuyên Cảnh năm thứ 5...), Mùa / Ngày & Canh giờ cụ thể:
+- Thời tiết, ánh sáng và không khí hiện tại:
+- Vị trí chính xác trong Tử Thần Cung (tên cung/điện/sân):
+
+====================================================================
 II. HỒ SƠ PHI TẦN XUYÊN KHÔNG & TÀI SẢN LÃNH CUNG
-III. HAI THANH TIẾN TRÌNH TỰ SỰ (Độ Chú Ý Của Hoàng Đế 1-5 & Độ Náo Loạn Hậu Cung 1-4)
-IV. TRẠNG THÁI TÂM LÝ HOÀNG ĐẾ TIÊU CẨN UYÊN (ĐÃ BIẾT vs TUYỆT ĐỐI CHƯA BIẾT)
-V. HỒ SƠ 4 PHE HẬU CUNG & BẢO TOÀN TƯỜNG LỬA NHẬN THỨC (cả 10 NPC)
+====================================================================
+- Tên nhân vật, Vị phận hiện tại (đã được thăng/giáng cấp nào chưa?), Tẩm cung đang ở:
+- Nghề nghiệp kiếp trước & các tài lẻ hiện đại đã bộc lộ trong cung:
+- Đồ vật/sáng chế hiện đại hóa đang có trong Tĩnh Tâm Uyển (bếp, đồ ăn, bộ cờ, ngân lượng, thánh chỉ, quà thưởng...):
+- Các biệt danh/danh xưng vui mà hậu cung hoặc Hoàng Đế đang gọi nhân vật tôi:
+
+====================================================================
+III. HAI THANH TIẾN TRÌNH TỰ SỰ
+====================================================================
+- Độ Chú Ý Của Hoàng Đế (Nấc 1–5) + giải thích ngắn lý do đạt nấc này:
+- Độ Náo Loạn Hậu Cung (Nấc 1–4) + sự kiện náo loạn lớn nhất gần đây:
+
+====================================================================
+IV. TRẠNG THÁI TÂM LÝ HOÀNG ĐẾ TIÊU CẨN UYÊN
+====================================================================
+- Ấn tượng thật sự của Tiêu Cẩn Uyên về nhân vật tôi lúc này:
+- Những lần chạm mặt / màn đấu khẩu đáng nhớ nhất giữa hai người:
+- Những lần Hoàng Đế đã âm thầm bao che, ghé thăm kiếm cớ hoặc tức nghẹn họng:
+- Điều Tiêu Cẩn Uyên ĐÃ BIẾT vs TUYỆT ĐỐI CHƯA BIẾT (chưa biết xuyên không, chưa biết suy nghĩ nội tâm...):
+
+====================================================================
+V. HỒ SƠ 4 PHE HẬU CUNG & BẢO TOÀN TƯỜNG LỬA NHẬN THỨC
+====================================================================
+Với TỪNG NPC quan trọng đã tương tác (Thẩm Quý Phi, Lý Tiệp Dư, Hoàng Hậu Tạ Vãn Nghi, Ôn Đức Phi, Bạch Chiêu Dung, Liễu Mỹ Nhân, Tô Tài Nhân, A Đào, Tiểu Quý Tử, Chu Thái Hậu):
+1. Vị trí, phe phái & thái độ hiện tại với nhân vật tôi (đồng minh / cảnh giác / tức tối / khoái chí...).
+2. Ký ức chung, ân tình, giao kèo làm ăn hoặc pha bóc phốt đã xảy ra.
+3. ĐIỀU NPC NÀY ĐÃ BIẾT (kèm nguồn IC: tận mắt thấy, nghe trực tiếp hay qua tin đồn).
+4. ĐIỀU NPC NÀY TUYỆT ĐỐI CHƯA BIẾT (chuyện diễn ra khi họ vắng mặt, bí mật xuyên không).
+
+====================================================================
 VI. BIÊN NIÊN SỬ CÁC PHA NÁO LOẠN HẬU CUNG (THEO CHẶNG)
+====================================================================
+Chia hành trình từ Turn 1 đến hiện tại thành từng CHẶNG rõ ràng (không nén 20–30 lượt thành 1 câu):
+- Chặng & địa điểm.
+- Trò quậy phá / cuộc cung đấu / biến cố chính và cách nhân vật tôi xử lý.
+- Hậu quả dài hạn đối với hậu cung và Hoàng Đế.
+
+====================================================================
 VII. NHẬT BÁO TIN ĐỒN LỤC CUNG (TAM SAO THẤT BẢN)
+====================================================================
+- Liệt kê các tin đồn đang lan truyền khắp Tử Thần Cung về nhân vật tôi và Hoàng Đế (ghi rõ phiên bản sự thật vs phiên bản cung nhân đồn thổi).
+
+====================================================================
 VIII. THÁNH CHỈ, GIAO KÈO & ÂM MƯU ĐANG TREO
-IX. KHUNG HÌNH ĐÓNG BĂNG CỦA CẢNH HIỆN TẠI (trích 2-4 câu cuối vừa diễn ra)
-X. GHI CHÚ VĂN PHONG & THỎA THUẬN OOC (/tone, /length, /nsfw)`;
+====================================================================
+- Thánh chỉ, lệnh phạt, thiệp mời yến tiệc hoặc sự kiện cung đình sắp diễn ra:
+- Các âm mưu phe Ngoại Thích / Trà Xanh đang ngấm ngầm chuẩn bị (hoặc manh mối đã lộ):
+- Giao kèo riêng với Tô Tài Nhân, Hoàng Hậu, Ôn Đức Phi hay Tiểu Quý Tử:
+
+====================================================================
+IX. KHUNG HÌNH ĐÓNG BĂNG CỦA CẢNH HIỆN TẠI
+====================================================================
+- Bối cảnh vật lý chính xác lúc dừng: phòng/sân, ánh sáng, đạo cụ/đồ ăn đang có trên bàn.
+- Danh sách toàn bộ người đang có mặt (vị trí đứng/ngồi, biểu cảm, đồ đang cầm trên tay).
+- Trích chính xác 2–4 câu hành động hoặc lời thoại CUỐI CÙNG vừa diễn ra.
+
+====================================================================
+X. GHI CHÚ VĂN PHONG & THỎA THUẬN OOC
+====================================================================
+- Mức /tone (Hài / Cân bằng / Cung đấu), mức /length (1/2/3), trạng thái /nsfw (mặc định BẬT mức trung / nhẹ / nặng / off).
+- Mọi yêu cầu OOC riêng của người chơi cần tiếp tục tuân thủ.`;
 
       const CHUYEN_SINH_2 = `(OOC: NẠP HỒ SƠ CHUYỂN SINH — TIẾP TỤC PHIÊN CHƠI LÃNH CUNG ĐẠI NÁO TỪ PHÒNG CHAT CŨ)
 
